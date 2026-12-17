@@ -58,6 +58,10 @@ export function AccountCard({ account: a, triage, today, selected, onOpen }: Pro
         </p>
       )}
       <p className="next-line">
+        {isActivated(a) && !a.nextAction ? (
+          'No onboarding action needed.'
+        ) : (
+          <>
         Next action:{' '}
         {a.nextAction ? (
           <>
@@ -65,6 +69,8 @@ export function AccountCard({ account: a, triage, today, selected, onOpen }: Pro
           </>
         ) : (
           <strong>none recorded</strong>
+        )}
+          </>
         )}
       </p>
 

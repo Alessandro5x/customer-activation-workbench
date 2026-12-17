@@ -161,6 +161,8 @@ export function DetailPanel({ account: a, triage, today, apply, onClose }: Props
           <br />
           Owner: {a.nextAction.owner} · Follow up: {formatDate(a.nextAction.followUp)}
         </p>
+      ) : activated ? (
+        <p className="muted">No onboarding action needed. First value is verified.</p>
       ) : (
         <p className="notice">No next action recorded.</p>
       )}
